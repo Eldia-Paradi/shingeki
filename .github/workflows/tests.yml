@@ -25,7 +25,7 @@ jobs:
           TITRE: ${{ github.event.pull_request.title }}
         run: |
           if ! grep -qE '^(feat|fix|docs|test|refactor|perf|style|chore|ci)(\([a-z0-9-]+\))?: .+' <<< "$TITRE"; then
-            echo "::error::Titre attendu : « feat: … », « fix: … », « docs: … », « chore: … » (voir CONTRIBUTING.md)."
+            echo "::error::Titre attendu : « feat: … », « fix: … », « docs: … », « chore: … » (voir https://github.com/SCHELL-dev/paradi/blob/main/CONTRIBUTING.md)."
             exit 1
           fi
       - uses: actions/checkout@v7

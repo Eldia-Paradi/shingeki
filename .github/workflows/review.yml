@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Signaler que le jeton manque
         if: env.JETON_PRESENT != 'true'
-        run: echo "::notice::Pas de review, le secret CLAUDE_CODE_OAUTH_TOKEN n'est pas enregistré (voir CONTRIBUTING.md)."
+        run: echo "::notice::Pas de review, le secret CLAUDE_CODE_OAUTH_TOKEN n'est pas enregistré (voir https://github.com/SCHELL-dev/paradi/blob/main/CONTRIBUTING.md)."
       - uses: actions/checkout@v7
         if: env.JETON_PRESENT == 'true'
         with:
