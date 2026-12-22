@@ -21,3 +21,7 @@ Les exports ou sauvegardes de données vont dans `data/`, un dossier ignoré par
 ## Crédits
 
 Natural Earth, GeoNames (CC BY 4.0).
+
+## Où ce site est utilisé
+
+Il est intégré comme submodule dans [multi-site](https://github.com/SCHELL-dev/multi-site), qui reprend chaque heure la dernière version de `main`.
