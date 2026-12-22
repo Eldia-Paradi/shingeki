@@ -1,4 +1,14 @@
+## Pourquoi
+
+<!-- Le problème ou le besoin, en une ou deux phrases. -->
+
 ## Ce que ça change
+
+<!-- Une puce par changement visible ou important. -->
+
+## Comment vérifier
+
+<!-- Les étapes pour voir le changement, ou les tests qui le couvrent. -->
 
 ## Vérifications
 

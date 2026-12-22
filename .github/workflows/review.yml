@@ -45,7 +45,9 @@ jobs:
             - les données personnelles ou les secrets qui seraient publiés ;
             - un comportement nouveau sans test ;
             - un README qui ne correspond plus au code.
-            Mets un commentaire sur la ligne concernée pour chaque vrai problème, sans remarque de style.
+            Ne signale que de vrais problèmes, sans remarque de style.
+            Suis exactement le format et les niveaux de `.github/review_template.md` : lis ce fichier avant d'écrire.
+            Mets chaque remarque en commentaire sur la ligne concernée.
             Termine par un seul commentaire de synthèse avec `gh pr comment`, même si tout va bien.
           claude_args: |
             --model sonnet
