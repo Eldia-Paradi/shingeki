@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma carte du monde</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script>
+    // Applique le thème avant l'affichage (évite un flash blanc en mode sombre)
+    try {
+      var t = localStorage.getItem("map-visitor:theme");
+    } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Ma carte du monde</h1>
+    <div id="stats" class="shine"></div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Rechercher un pays ou une ville…  ( / )" autocomplete="off" spellcheck="false" />
+      <div id="search-results" hidden></div>
+    </div>
+    <div id="pct-legend" title="Couleur d'un pays selon la part que tu en as visitée">
+      <span>0 %</span><i class="grad"></i><span>100 %</span>
+      <i class="wish-swatch"></i><span>Envie</span>
+    </div>
+    <div class="menu-wrap">
+      <button id="menu-btn" class="icon-btn" title="Menu" aria-haspopup="true" aria-expanded="false">⋯</button>
+      <div id="menu" hidden>
+        <button id="theme-toggle"></button>
+        <button id="reset-data" class="danger">Tout effacer…</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="map-container">
+    <canvas id="map"></canvas>
+    <svg id="fx"></svg>
+
+    <div id="zoom-controls">
+      <button id="zoom-in" title="Zoomer">+</button>
+      <button id="zoom-out" title="Dézoomer">−</button>
+      <button id="zoom-reset" title="Recentrer">⟲</button>
+    </div>
+
+    <div id="tooltip"></div>
+    <div id="map-hint">Clique sur un pays pour y peindre les zones visitées</div>
+
+    <!-- Mode focus : le pays se décolle et s'agrandit, le fond se floute -->
+    <div id="focus" hidden>
+      <div class="focus-backdrop"></div>
+      <canvas class="focus-canvas"></canvas>
+      <svg class="focus-svg"><g class="focus-cities"></g><g class="focus-fx"></g></svg>
+      <div class="focus-card">
+        <div class="focus-head">
+          <h2 class="focus-name"></h2>
+          <button class="focus-close icon-btn" title="Fermer (Échap)">✕</button>
+        </div>
+        <div class="focus-regions">
+          <div class="progress-label">Chargement des zones…</div>
+          <div class="progress"><div class="progress-bar"></div></div>
+          <div class="paint-tools">
+            <div class="seg tool-seg">
+              <button data-tool="move" title="Déplacer (clic sur une zone : la remplir)">✋</button>
+              <button data-tool="paint" title="Pinceau">🖌</button>
+              <button data-tool="erase" title="Gomme">⌫</button>
+            </div>
+            <div class="seg size-seg" title="Taille du pinceau">
+              <button data-size="10">S</button>
+              <button data-size="22">M</button>
+              <button data-size="45">L</button>
+            </div>
+            <button class="undo-btn" title="Annuler (Ctrl+Z)" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            </button>
+          </div>
+          <div class="region-brush" title="Couleur de peinture"></div>
+          <div class="paint-hint"></div>
+          <button class="wish-btn"></button>
+        </div>
+      </div>
+    </div>
+    <div id="toast"></div>
+    <div id="credits">Données et relief : Natural Earth · <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0)</div>
+    <div id="loading">Chargement de la carte…</div>
+  </main>
+
+  <script src="lib/d3.min.js"></script>
+  <script src="lib/topojson-client.min.js"></script>
+  <script src="lib/h3-js.umd.js"></script>
+  <script src="lib/world-50m.js"></script>
+  <script src="lib/world-110m.js"></script>
+  <script src="lib/regions/index.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
