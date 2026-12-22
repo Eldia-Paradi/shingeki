@@ -1,0 +1,53 @@
+name: Review par Claude
+
+# Une review à l'ouverture de la PR. Pour en redemander une : ajouter le label « review ».
+on:
+  pull_request:
+    types: [opened, ready_for_review, labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency: review-${{ github.event.pull_request.number }}
+
+jobs:
+  review:
+    # Jamais sur un fork, un brouillon ou une PR de Dependabot
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'review')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      JETON_PRESENT: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - name: Signaler que le jeton manque
+        if: env.JETON_PRESENT != 'true'
+        run: echo "::notice::Pas de review, le secret CLAUDE_CODE_OAUTH_TOKEN n'est pas enregistré (voir https://github.com/SCHELL-dev/paradi/blob/main/CONTRIBUTING.md)."
+      - uses: actions/checkout@v7
+        if: env.JETON_PRESENT == 'true'
+        with:
+          persist-credentials: false
+      - uses: anthropics/claude-code-action@v1
+        if: env.JETON_PRESENT == 'true'
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Relis la PR ${{ github.event.pull_request.number }} du dépôt ${{ github.repository }}, en français.
+            Lis le diff avec `gh pr diff`, et les fichiers autour quand c'est utile.
+            Cherche en priorité :
+            - les bugs ;
+            - les pertes possibles de données déjà enregistrées (clés du localStorage, fichiers de data/) ;
+            - les données personnelles ou les secrets qui seraient publiés ;
+            - un comportement nouveau sans test ;
+            - un README qui ne correspond plus au code.
+            Mets un commentaire sur la ligne concernée pour chaque vrai problème, sans remarque de style.
+            Termine par un seul commentaire de synthèse avec `gh pr comment`, même si tout va bien.
+          claude_args: |
+            --model sonnet
+            --max-turns 25
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*)"
