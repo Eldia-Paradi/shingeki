@@ -1,30 +1,24 @@
-# Logs
-logs
+# Dépendances et fichiers générés
+node_modules/
+coverage/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Données personnelles : jamais publiées
-data/
+# Données personnelles : jamais publiées (seul un fichier d'exemple peut l'être)
+data/*
+!data/exemple.json
 *.sqlite
 *.sqlite3
 *.db
+
+# Mots de passe et clés
+.env*
+!.env.example
+*.pem
+*.key
+
+# Réglages propres à un PC
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
