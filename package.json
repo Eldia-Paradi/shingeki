@@ -1,30 +1,15 @@
 {
   "name": "shingeki",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "start": "python -m http.server 8000",
+    "test": "node test/couverture.mjs --vider && node --test --test-timeout=30000 \"test/*.test.mjs\" && node test/couverture.mjs"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.23",
-    "h3-js": "^4.5.0",
     "mapshaper": "^0.6.121",
-    "sharp": "^0.35.6",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
-  },
-  "dependencies": {
-    "leaflet": "^1.9.4"
-  },
-  "main": "app.js",
-  "directories": {
-    "lib": "lib"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+    "monocart-coverage-reports": "^3.3.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
 }
