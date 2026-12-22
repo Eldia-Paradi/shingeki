@@ -11,7 +11,7 @@
   "devDependencies": {
     "@types/leaflet": "^1.9.23",
     "h3-js": "^4.5.0",
-    "mapshaper": "^0.6.121",
+    "mapshaper": "^0.8.26",
     "sharp": "^0.35.6",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
