@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Ce nom est celui exigé par la protection de main : ne pas le changer.
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vérifier le titre de la PR
+        if: github.event_name == 'pull_request'
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! grep -qE '^(feat|fix|docs|test|refactor|perf|style|chore|ci)(\([a-z0-9-]+\))?: .+' <<< "$TITRE"; then
+            echo "::error::Titre attendu : « feat: … », « fix: … », « docs: … », « chore: … » (voir CONTRIBUTING.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Vérifier qu'aucune donnée personnelle n'est suivie par Git
+        run: |
+          if git ls-files data | grep -vx 'data/exemple.json'; then
+            echo "::error::Seul data/exemple.json peut être publié."
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
