@@ -12,6 +12,6 @@ permissions:
 
 jobs:
   review:
-    uses: SCHELL-dev/paradi/.github/workflows/review-partagee.yml@chore/modeles-pr-review
+    uses: SCHELL-dev/paradi/.github/workflows/review-partagee.yml@main
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
