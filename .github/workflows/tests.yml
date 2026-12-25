@@ -25,7 +25,7 @@ jobs:
           TITRE: ${{ github.event.pull_request.title }}
         run: |
           if ! grep -qE '^\[[A-Z][A-Za-z0-9-]*\] .+' <<< "$TITRE"; then
-            echo "::error::Titre attendu : « [Projet] Ce que ça fait », par exemple « [Shingeki] Ajouter la recherche de villes » (voir https://github.com/SCHELL-dev/paradi/blob/main/CONTRIBUTING.md)."
+            echo "::error::Titre attendu : « [Projet] Ce que ça fait », par exemple « [Shingeki] Ajouter la recherche de villes » (voir https://github.com/Eldia-Paradi/paradi/blob/main/CONTRIBUTING.md)."
             exit 1
           fi
       - uses: actions/checkout@v7
