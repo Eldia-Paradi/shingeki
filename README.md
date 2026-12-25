@@ -40,7 +40,7 @@ vide : ils ne touchent jamais à tes voyages. Le détail de la couverture est da
 
 ## Travailler sur le projet
 
-Branches, PR et review : voir les [règles de travail](https://github.com/SCHELL-dev/paradi/blob/main/CONTRIBUTING.md), communes à tous les sites.
+Branches, PR et review : voir les [règles de travail](https://github.com/Eldia-Paradi/paradi/blob/main/CONTRIBUTING.md), communes à tous les sites.
 
 ## Crédits
 
@@ -48,4 +48,4 @@ Natural Earth, GeoNames (CC BY 4.0).
 
 ## Où ce site est utilisé
 
-Il est intégré comme submodule dans [paradi](https://github.com/SCHELL-dev/paradi), qui reprend chaque heure la dernière version de `main`.
+Il est intégré comme submodule dans [paradi](https://github.com/Eldia-Paradi/paradi), qui reprend chaque heure la dernière version de `main`.
